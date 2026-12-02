@@ -65,16 +65,19 @@ export const connectDB = async () => {
     return;
   }
 
+  const isLocal = uri.includes('127.0.0.1') || uri.includes('localhost');
+  const maskedUri = uri.replace(/:\/\/([^:]+):([^@]+)@/, '://$1:***@');
+
   try {
     const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 2500
+      serverSelectionTimeoutMS: isLocal ? 2500 : 12000
     });
     isMongoConnected = true;
     console.log(`[Database] MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
     await seedMongoIfEmpty();
   } catch (error) {
     isMongoConnected = false;
-    console.warn(`[Database] MongoDB unreachable at ${uri} (${error.message}).`);
+    console.warn(`[Database] MongoDB unreachable at ${maskedUri} (${error.message}).`);
     console.warn('[Database] Running in resilient in-memory fallback mode with hashed auth & CRUD store.');
   }
 };
