@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="100%" stop-color="#ddb7ff" />
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="#090d16" />
+  <path d="M28 25 L50 48 L72 25 L82 35 L60 58 L82 80 L72 90 L50 68 L28 90 L18 80 L40 58 L18 35 Z" fill="url(#cyanGrad)" />
+</svg>
